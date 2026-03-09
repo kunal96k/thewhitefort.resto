@@ -4,6 +4,30 @@
  * Copyright 2011-2018 Twitter, Inc.
  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
  */
+
+/* CUSTOM SCROLLBAR */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c49b63;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a67f4b;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #c49b63 #1a1a1a;
+}
+
 :root {
   --blue: #007bff;
   --indigo: #6610f2;
@@ -75,9 +99,24 @@ body {
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
-  color: #212529;
   text-align: left;
-  background-color: #fff;
+  color: #f9efbae8;
+  background-color: #000;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url(../images/bg_4.jpg) no-repeat center center fixed;
+  background-size: cover;
+  filter: brightness(25%) contrast(80%) blur(2px);
+  z-index: -10;
+  pointer-events: none;
 }
 
 [tabindex="-1"]:focus {
@@ -10415,14 +10454,11 @@ a.text-dark:focus {
 
 body {
   font-family: "Poppins", Arial, sans-serif;
-  background: #151111;
+  background-color: transparent;
   font-size: 15px;
   line-height: 1.8;
   font-weight: 300;
   color: #f9efbae8;
-  background: url(../images/bg_4.jpg) no-repeat fixed;
-  backdrop-filter: blur(5px) contrast(50%) brightness(50%);
-  background-size: cover;
 }
 
 body.menu-show {
@@ -10534,13 +10570,30 @@ h5,
   opacity: 1;
 }
 
+/* Around line 193 in style.css - add position absolute always */
 .ftco-navbar-light .navbar-nav>.nav-item .dropdown-menu {
-  border: none;
-  background: #000;
-  border-radius: 0;
-  -webkit-box-shadow: 0px 10px 34px -20px rgba(0, 0, 0, 0.41);
-  -moz-box-shadow: 0px 10px 34px -20px rgba(0, 0, 0, 0.41);
-  box-shadow: 0px 10px 34px -20px rgba(0, 0, 0, 0.41);
+  border: none !important;
+  background: #111 !important;
+  border-radius: 4px !important;
+  box-shadow: 0px 15px 45px -10px rgba(0, 0, 0, 0.6) !important;
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  z-index: 99999 !important;
+  position: absolute !important;
+  top: 100% !important;
+}
+
+@media (min-width: 992px) {
+  .ftco-navbar-light .navbar-nav>.nav-item .dropdown-menu {
+    position: absolute !important;
+    top: 100% !important;
+    left: auto !important;
+    right: 0 !important;
+    margin-top: 10px !important;
+    padding: 15px 0 !important;
+    transform: none !important;
+  }
 }
 
 .ftco-navbar-light .navbar-nav>.nav-item .dropdown-menu .dropdown-item {
@@ -10868,6 +10921,31 @@ h5,
   }
 }
 
+@media (max-width: 767.98px) {
+
+  .owl-carousel.home-slider,
+  .owl-carousel.home-slider .slider-item {
+    height: 500px !important;
+    min-height: 500px !important;
+  }
+
+  .owl-carousel.home-slider .slider-item .slider-text {
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transform: none !important;
+  }
+
+  .owl-carousel.home-slider .slider-item .slider-text *,
+  .owl-carousel.home-slider .ftco-animate,
+  [data-scrollax] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+}
+
 .owl-carousel.home-slider .slider-item .overlay {
   position: absolute;
   top: 0;
@@ -10882,6 +10960,8 @@ h5,
   color: #fff;
   height: 750px;
   text-align: right;
+  position: relative;
+  z-index: 2;
 }
 
 @media (min-width: 992px) {
@@ -11668,14 +11748,33 @@ h5,
 
 .cart-wrap .btn-primary {
   display: block;
-  width: 100%;
+  width: 15rem;
+  max-width: 400px;
+  margin-left: auto;
+}
+
+@media (max-width: 991.98px) {
+  .cart-wrap .btn-primary {
+    margin-left: 0;
+    max-width: 100%;
+  }
 }
 
 .cart-total {
-  width: 100%;
+  width: 15rem;
+  max-width: 400px;
   display: block;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 20px;
+  padding: 30px;
+  background: rgba(0, 0, 0, 0.3);
+  margin-left: auto;
+}
+
+@media (max-width: 991.98px) {
+  .cart-total {
+    margin-left: 0;
+    max-width: 100%;
+  }
 }
 
 .cart-total h3 {
@@ -11685,20 +11784,32 @@ h5,
 
 .cart-total p {
   width: 100%;
-  display: block;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex !important;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
 }
 
 .cart-total p span {
-  display: block;
-  width: 50%;
+  display: inline-block;
+}
+
+.cart-total p span:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+
+.cart-total p span:last-child {
+  text-align: right;
+  color: #c49b63;
 }
 
 .cart-total p.total-price span {
   text-transform: uppercase;
-}
-
-.cart-total p.total-price span:last-child {
-  color: #c49b63;
+  font-weight: 700;
+  font-size: 18px;
 }
 
 .cart-total hr {
@@ -12190,6 +12301,20 @@ textarea.form-control {
 .ftco-animate {
   opacity: 0;
   visibility: hidden;
+}
+
+/* Fallback visibility for slider/headings if waypoints fail or on small devices */
+@media (max-width: 991.98px) {
+  .ftco-animate {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+}
+
+.ftco-animated {
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
 .bg-primary {
@@ -12817,10 +12942,10 @@ textarea.form-control {
 }
 
 .block-23 ul li .icon {
-  width: 40px;
+  width: 50px;
   font-size: 18px;
   padding-top: 2px;
-  color: white;
+  color: #c49b63;
 }
 
 .block-6 {
@@ -13326,5 +13451,550 @@ textarea.form-control {
   100% {
     stroke-dasharray: 89, 200;
     stroke-dashoffset: -136px;
+  }
+}
+
+/* MAGNIFIC POPUP OVERRIDES FOR BETTER CENTERING AND MOBILE */
+.mfp-container {
+  padding-top: 20px !important;
+  padding-bottom: 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.mfp-content {
+  vertical-align: middle !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.mfp-figure {
+  overflow: hidden;
+}
+
+img.mfp-img {
+  max-height: 85vh !important;
+  width: auto !important;
+  max-width: 95vw !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  display: block !important;
+}
+
+.mfp-close {
+  top: 5px !important;
+  right: 5px !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+  border-radius: 50%;
+  width: 40px !important;
+  height: 40px !important;
+  line-height: 40px !important;
+}
+
+@media (max-width: 767.98px) {
+  .mfp-container {
+    padding: 5px !important;
+  }
+
+  img.mfp-img {
+    max-height: 75vh !important;
+  }
+
+  .mfp-arrow {
+    transform: scale(0.6);
+  }
+}
+
+/* ============================================================
+   COMPREHENSIVE MOBILE RESPONSIVENESS FIXES
+   ============================================================ */
+
+/* ------ Ensure html / body never block scroll ------ */
+html,
+body {
+  height: auto !important;
+  overflow-x: hidden;
+}
+
+/* When mobile nav is open, hold position but allow body to restore scroll */
+body.menu-show {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  top: 0;
+}
+
+/* ====== TABLET & MOBILE: max-width 768px ====== */
+@media (max-width: 768px) {
+
+  /* ---- Background ---- */
+  body::before {
+    background-attachment: scroll;
+  }
+
+  /* ---- Navbar ---- */
+  .ftco_navbar .navbar-brand {
+    font-size: 1.1rem;
+  }
+
+  /* ---- Hero Slider ---- */
+  .slider-item {
+    height: auto !important;
+    min-height: 60vh;
+    padding: 80px 0 60px;
+  }
+
+  .slider-text h1 {
+    font-size: 2rem !important;
+    line-height: 1.3;
+  }
+
+  .slider-text p {
+    font-size: 0.9rem !important;
+  }
+
+  .slider-text .btn {
+    font-size: 0.85rem;
+    padding: 0.5rem 1.2rem !important;
+  }
+
+  /* ---- Section headings ---- */
+  h2.mb-4 {
+    font-size: 1.5rem !important;
+  }
+
+  .subheading {
+    font-size: 0.85rem !important;
+  }
+
+  /* ---- Gallery grid ---- */
+  .gallery {
+    height: 180px !important;
+  }
+
+  .gallery .icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .gallery .icon:after {
+    width: 35px;
+    height: 35px;
+  }
+
+  /* ---- Counter section ---- */
+  #section-counter .block-18 strong {
+    font-size: 2.5rem !important;
+  }
+
+  #section-counter .block-18 span {
+    font-size: 0.85rem !important;
+  }
+
+  /* ---- Menu entries ---- */
+  .menu-entry {
+    margin-bottom: 30px;
+  }
+
+  .menu-entry .img {
+    height: 200px !important;
+  }
+
+  .menu-wrap .menu-img {
+    height: 180px !important;
+  }
+
+  /* ---- Testimony ---- */
+  .testimony blockquote p {
+    font-size: 0.9rem !important;
+  }
+
+  /* ---- Appointment / map ---- */
+  #map {
+    min-height: 250px !important;
+  }
+
+  #map iframe {
+    min-height: 250px !important;
+  }
+
+  /* ---- Footer ---- */
+  .ftco-footer .col-lg-3,
+  .ftco-footer .col-lg-4,
+  .ftco-footer .col-lg-2 {
+    margin-bottom: 30px;
+  }
+
+  .ftco-footer-social li {
+    display: inline-block;
+    margin-right: 8px;
+  }
+
+  /* ---- Blog / about images ---- */
+  .img-about {
+    margin-bottom: 20px;
+  }
+
+  /* ---- Shop / menu nav pills ---- */
+  #v-pills-tab {
+    flex-wrap: wrap !important;
+    gap: 6px;
+  }
+
+  #v-pills-tab .nav-link {
+    font-size: 0.8rem !important;
+    padding: 6px 12px !important;
+  }
+
+  /* ---- Cart table ---- */
+  .cart-list table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  /* ---- Checkout ---- */
+  .billing-form {
+    padding: 0 !important;
+  }
+
+  /* ---- Contact form ---- */
+  .appointment-form .d-md-flex {
+    flex-direction: column !important;
+  }
+
+  .appointment-form .form-group {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  /* ---- Bread section (inner-page hero) ---- */
+  .bread {
+    font-size: 1.8rem !important;
+  }
+
+  /* ---- Video play button ---- */
+  .play-btn {
+    width: 60px !important;
+    height: 60px !important;
+  }
+}
+
+/* ====== SMALL PHONES: max-width 576px ====== */
+@media (max-width: 576px) {
+
+  .slider-text h1 {
+    font-size: 1.5rem !important;
+  }
+
+  /* Show 2 gallery boxes per row on very small screens */
+  .ftco-gallery .col-6,
+  section.ftco-gallery .col-6 {
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+  }
+
+  .gallery {
+    height: 150px !important;
+  }
+
+  /* Counters side by side */
+  .counter-wrap {
+    width: 50% !important;
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+  }
+
+  /* Nav pills wrap nicely */
+  #v-pills-tab .nav-link {
+    font-size: 0.75rem !important;
+    padding: 5px 10px !important;
+  }
+
+  /* Menu cards */
+  .menu-wrap {
+    margin-bottom: 20px;
+  }
+
+  /* Appointment form */
+  .appointment-form .ml-md-4 {
+    margin-left: 0 !important;
+  }
+
+  /* Tables overflow on mobile */
+  .table-responsive,
+  .cart-list {
+    overflow-x: auto;
+  }
+
+  /* Footer quick links inline */
+  .ftco-footer-widget .list-unstyled li a {
+    font-size: 0.9rem;
+  }
+
+  /* Bread (page title area) */
+  .bread {
+    font-size: 1.3rem !important;
+  }
+
+  .breadcrumbs {
+    font-size: 0.8rem !important;
+  }
+
+  /* block-23 contact info in footer */
+  .block-23 ul li {
+    font-size: 0.85rem;
+    word-break: break-word;
+  }
+
+  /* Remove row-no-gutters gap issue on mobile */
+  .row.no-gutters>[class*="col-"] {
+    padding: 0 !important;
+  }
+}
+
+/* ============================================================
+   FINAL MOBILE POLISH PATCH
+   ============================================================ */
+
+/* Global image responsiveness */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Better touch scrolling on iOS */
+html {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Ensure containers never overflow screen */
+.container,
+.container-wrap,
+.container-fluid {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Fix tables on mobile */
+@media (max-width: 768px) {
+  table {
+    font-size: 0.85rem;
+  }
+
+  .table td,
+  .table th {
+    white-space: nowrap;
+  }
+
+  /* Ensure maps / iframes are responsive */
+  iframe {
+    max-width: 100%;
+  }
+
+  /* Footer block-23 icon spacing fix */
+  .block-23 ul li .icon {
+    min-width: 30px;
+    font-size: 0.9rem;
+  }
+
+  /* Prevent any child from being wider than screen */
+  * {
+    max-width: 100vw;
+    box-sizing: border-box;
+  }
+
+  /* Slider height on mobile */
+  .home-slider .slider-item {
+    min-height: 55vh;
+  }
+
+  /* Navbar toggler visible */
+  .navbar-toggler {
+    z-index: 999;
+  }
+
+  /* Appointment side-by-side inputs stacked on mobile */
+  .appointment-form .d-md-flex>.form-group:not(:first-child) {
+    margin-left: 0 !important;
+    margin-top: 10px;
+  }
+}
+
+/* Prevent horizontal scroll globally */
+html,
+body {
+  overflow-x: hidden !important;
+  max-width: 100vw;
+}
+
+/* FORCED FIXES FOR DROPDOWN AND MOBILE SLIDER */
+html,
+body {
+  overflow-x: hidden !important;
+}
+
+/* Ensure dropdown pops up and over everything without scrolling */
+.ftco-navbar-light .navbar-nav>.nav-item .dropdown-menu {
+  overflow: visible !important;
+  max-height: none !important;
+  z-index: 99999 !important;
+}
+
+@media (min-width: 992px) {
+  .ftco-navbar-light .navbar-nav>.nav-item .dropdown-menu {
+    left: auto !important;
+    right: 0 !important;
+    transform: none !important;
+  }
+}
+
+/* Mobile slider content forced visibility */
+@media (max-width: 767.98px) {
+
+  .owl-carousel.home-slider .slider-item .slider-text *,
+  .ftco-animate {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  [data-scrollax] {
+    transform: none !important;
+  }
+
+  .owl-carousel.home-slider,
+  .owl-carousel.home-slider .slider-item {
+    height: 500px !important;
+    min-height: 500px !important;
+  }
+}
+
+/* Add this new rule */
+.ftco-navbar-light .navbar-nav>.nav-item {
+  position: static;
+  /* change to relative if absolute doesn't work */
+}
+
+.ftco-navbar-light .navbar-nav>.nav-item .dropdown-menu {
+  position: absolute !important;
+  top: 100% !important;
+  right: 15% !important;
+  margin-top: 0 !important;
+}
+
+/* ============================================================
+   MOBILE SLIDER 
+   ============================================================ */
+
+.home-slider [data-scrollax-parent="true"],
+.home-slider [data-scrollax],
+.slider-item [data-scrollax-parent="true"],
+.slider-item [data-scrollax] {
+  transform: none !important;
+  -webkit-transform: none !important;
+  -ms-transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Force ALL ftco-animate inside slider to be visible always */
+.home-slider .ftco-animate,
+.slider-item .ftco-animate,
+.home-slider .col-md-8,
+.home-slider .col-sm-12 {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ---- MOBILE SPECIFIC (max 768px) ---- */
+@media (max-width: 768px) {
+
+  /* Slider height */
+  .owl-carousel.home-slider {
+    height: 100vh !important;
+    min-height: 500px !important;
+    max-height: 100vh !important;
+  }
+
+  .owl-carousel.home-slider .slider-item {
+    height: 100vh !important;
+    min-height: 500px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* The row that holds text - must fill height and center */
+  .owl-carousel.home-slider .slider-item .container {
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .owl-carousel.home-slider .slider-item .row.slider-text {
+    height: auto !important;
+    min-height: unset !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transform: none !important;
+    -webkit-transform: none !important;
+    margin: 0 !important;
+    padding: 20px 0 !important;
+  }
+
+  /* Force every single child visible */
+  .owl-carousel.home-slider .slider-item *,
+  .owl-carousel.home-slider .slider-item .ftco-animate,
+  .owl-carousel.home-slider .slider-item .col-md-8,
+  .owl-carousel.home-slider .slider-item .col-sm-12,
+  .owl-carousel.home-slider .slider-item span.subheading,
+  .owl-carousel.home-slider .slider-item h1,
+  .owl-carousel.home-slider .slider-item p,
+  .owl-carousel.home-slider .slider-item a.btn {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    -webkit-transform: none !important;
+  }
+
+  /* Overlay - make it slightly less dark on mobile */
+  .owl-carousel.home-slider .slider-item .overlay {
+    opacity: 0.5 !important;
+  }
+
+  /* Text sizing for mobile */
+  .owl-carousel.home-slider .slider-item .slider-text .subheading {
+    font-size: 24px !important;
+    margin-bottom: 0 !important;
+    display: block !important;
+    color: #c49b63 !important;
+  }
+
+  .owl-carousel.home-slider .slider-item .slider-text h1 {
+    font-size: 1.6rem !important;
+    line-height: 1.3 !important;
+    color: #fff !important;
+  }
+
+  .owl-carousel.home-slider .slider-item .slider-text p {
+    font-size: 0.9rem !important;
+    color: #fff !important;
+  }
+
+  /* Buttons */
+  .owl-carousel.home-slider .slider-item .slider-text p .btn {
+    display: inline-block !important;
+    margin: 4px 3px !important;
+    font-size: 0.8rem !important;
+    padding: 10px 16px !important;
   }
 }
